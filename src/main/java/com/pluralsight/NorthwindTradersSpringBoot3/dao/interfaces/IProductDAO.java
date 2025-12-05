@@ -5,9 +5,9 @@ import com.pluralsight.NorthwindTradersSpringBoot3.models.Product;
 import java.util.List;
 
 public interface IProductDAO {
-    Product add(Product product);
+    Product addProduct(Product product);
     List<Product> getAllProducts();
     Product getProductById(int productId);
-    void update(int productId, Product product);
-    void delete(int productId);
+    void updateProduct(int productId, Product product);
+    void deleteProduct(int productId);
 }

@@ -18,7 +18,7 @@ public class SimpleProductDAO implements IProductDAO {
     }
 
     @Override
-    public Product add(Product product) {
+    public Product addProduct(Product product) {
         int maxId = products.stream()
                 .mapToInt(Product::getProductId)
                 .max().orElse(0);
@@ -39,14 +39,14 @@ public class SimpleProductDAO implements IProductDAO {
     }
 
     @Override
-    public void update(int productId, Product product) {
+    public void updateProduct(int productId, Product product) {
         int idx = getProductIndex(productId);
         if (idx != -1)
             products.set(idx, product);
     }
 
     @Override
-    public void delete(int productId) {
+    public void deleteProduct(int productId) {
         int idx = getProductIndex(productId);
         if (idx != -1)
             products.remove(idx);

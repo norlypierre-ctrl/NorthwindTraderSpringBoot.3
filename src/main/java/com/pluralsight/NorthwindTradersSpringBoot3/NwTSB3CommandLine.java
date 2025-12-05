@@ -22,7 +22,7 @@ public class NwTSB3CommandLine implements CommandLineRunner {
         int choice;
         do {
             // Displaying the menu options to the user.
-            System.out.println("========== Ledger Application ==========");
+            System.out.println("========== NwTSB Application ==========");
             System.out.println("1. List Products");
             System.out.println("2. Add Product");
             System.out.println("3. Update Product");
@@ -36,19 +36,19 @@ public class NwTSB3CommandLine implements CommandLineRunner {
             // Handling user's choice with switch-case.
             switch (choice) {
                 case 1:
-                    listProducts();
+                    listProducts(productService);
                     break;
                 case 2:
-                    addProduct(scanner);
+                    addProduct(scanner, productService);
                     break;
                 case 3:
-                    updateProduct(scanner);
+                    updateProduct(scanner, productService);
                     break;
                 case 4:
-                    deleteProduct(scanner);
+                    deleteProduct(scanner, productService);
                     break;
                 case 5:
-                    searchProduct(scanner);
+                    searchProduct(scanner, productService);
                     break;
                 case 0:
                     System.out.println("Exiting...");
@@ -61,7 +61,7 @@ public class NwTSB3CommandLine implements CommandLineRunner {
         scanner.close(); // Closing the scanner resource.
     }
 
-    private void listProducts() {
+    private static void listProducts(ProductService productService) {
         // This method retrieves and displays a list of all products.
         System.out.println("========== List of Products ==========");
         List<Product> products = productService.getAllProducts();
@@ -71,15 +71,20 @@ public class NwTSB3CommandLine implements CommandLineRunner {
         System.out.println(); // Adds an empty line for better readability.
     }
 
-    private void addProduct(Scanner scanner) {
+    private static void addProduct(Scanner scanner, ProductService productService) {
         // This method adds a new product based on user input.
         System.out.print("Enter product amount: ");
-        double amount = scanner.nextDouble();
+        double unitPrice = scanner.nextDouble();
         scanner.nextLine(); // Consumes the newline character.
-        System.out.print("Enter vendor name: ");
-        String vendor = scanner.nextLine();
+        System.out.print("Enter category ID: ");
+        int categoryId = Integer.parseInt(scanner.nextLine());
+        scanner.nextLine(); // Consumes the newline character.
+        System.out.print("Enter product name: ");
+        String productName = scanner.nextLine();
 
-        Product product = new Product(amount, vendor);
+
+
+        Product product = new Product(productName, categoryId, unitPrice);
         Product newProduct = productService.addProduct(product); // Adds the product to the service.
 
         System.out.println("Product added successfully.\n");
@@ -87,7 +92,7 @@ public class NwTSB3CommandLine implements CommandLineRunner {
         System.out.println();
     }
 
-    private void updateProduct(Scanner scanner) {
+    private static void updateProduct(Scanner scanner, ProductService productService) {
         // This method updates an existing product based on user input.
         System.out.print("Enter the product ID to update: ");
         int productId = scanner.nextInt();
@@ -105,13 +110,13 @@ public class NwTSB3CommandLine implements CommandLineRunner {
         System.out.print("Enter new vendor name: ");
         String vendor = scanner.nextLine();
 
-        Product updatedProduct = new Product(productId, amount, vendor);
+        Product updatedProduct = new Product(vendor, productId, amount);
         productService.updateProduct(productId, updatedProduct); // Updates the product.
 
         System.out.println("Product updated successfully.\n");
     }
 
-    private void deleteProduct(Scanner scanner) {
+    private static void deleteProduct(Scanner scanner, ProductService productService) {
         // This method deletes a product based on the product ID provided by the user.
         System.out.print("Enter the product ID to delete: ");
         int productId = scanner.nextInt();
@@ -128,7 +133,7 @@ public class NwTSB3CommandLine implements CommandLineRunner {
         System.out.println("Product deleted successfully.\n");
     }
 
-    private void searchProduct(Scanner scanner) {
+    private static void searchProduct(Scanner scanner, ProductService productService) {
         // This method searches for a product based on the product ID provided by the user.
         System.out.print("Enter the product ID to search: ");
         int productId = scanner.nextInt();
