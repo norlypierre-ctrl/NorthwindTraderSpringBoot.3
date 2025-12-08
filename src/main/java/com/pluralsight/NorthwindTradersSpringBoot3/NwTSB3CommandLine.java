@@ -18,6 +18,7 @@ public class NwTSB3CommandLine implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        System.out.println("CommandLineRunner Running");
         Scanner scanner = new Scanner(System.in); // Scanner for reading user input.
         int choice;
         do {
