@@ -14,7 +14,11 @@ import java.util.Scanner;
 public class NwTSB3CommandLine implements CommandLineRunner {
 
     @Autowired
-    private ProductService productService; // Auto-injects the ProductService dependency.
+    private final ProductService productService; // Auto-injects the ProductService dependency.
+
+    public NwTSB3CommandLine(ProductService productService) {
+        this.productService = productService;
+    }
 
     @Override
     public void run(String... args) {
